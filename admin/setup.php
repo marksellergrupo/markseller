@@ -50,9 +50,14 @@ if ($keyOk && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('Nome da base de dados inválido em config/config.php.');
             }
             // Cria a base de dados se ainda não existir.
-            $root = new PDO(sprintf('mysql:host=%s;port=%d;charset=utf8mb4', cfg('db_host'), (int) cfg('db_port', 3306)), (string) cfg('db_user'), (string) cfg('db_pass'),
-                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-            $root->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            // Em alojamento partilhado pode não haver permissão: nesse caso a base é criada no painel do alojamento.
+            try {
+                $root = new PDO(sprintf('mysql:host=%s;port=%d;charset=utf8mb4', cfg('db_host'), (int) cfg('db_port', 3306)), (string) cfg('db_user'), (string) cfg('db_pass'),
+                    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+                $root->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            } catch (PDOException $e) {
+                error_log('setup (criar base de dados): ' . $e->getMessage());
+            }
 
             $pdo = db();
             run_schema($pdo);

@@ -12,6 +12,24 @@ Site institucional estático (HTML/CSS/JS) + blog com painel de administração 
    Isto cria a base de dados, as tabelas (`database/schema.sql`) e, opcionalmente, importa 4 artigos de exemplo.
 5. Entre em `http://localhost/markseller/admin/` e escreva artigos.
 
+## Publicar no servidor
+
+Requisitos: PHP 8.1 ou superior (extensões `pdo_mysql`, `mbstring`, `fileinfo`), MySQL/MariaDB e Apache.
+
+1. No painel do alojamento, crie uma base de dados e um utilizador com palavra-passe forte.
+2. Envie os ficheiros do site. **Não envie** `.git/`, `_originais/`, `tools/` nem o seu `config/config.php` local.
+   Envie os `.htaccess` (são ficheiros ocultos).
+3. No servidor, crie `config/config.php` a partir de `config/config.sample.php`: dados da base de dados,
+   uma `setup_key` nova, longa e aleatória, `contact_to` e `mail_from`.
+4. Active o HTTPS (certificado SSL) antes de iniciar sessão no painel.
+5. Abra `https://o-seu-dominio/admin/setup.php` e crie o administrador.
+6. Confirme que `uploads/blog/` permite escrita.
+7. Teste: envie uma mensagem em Contactos, veja-a em `/admin/` → Mensagens e confirme a chegada do email.
+8. Confirme que `/config/config.php`, `/.git/config` e `/database/schema.sql` **não** abrem no browser.
+
+Para levar os artigos e mensagens locais, exporte a base de dados no phpMyAdmin e importe-a no servidor
+(nesse caso o passo 5 não é necessário: a conta é a mesma).
+
 ## Estrutura
 
 | Caminho | Função |

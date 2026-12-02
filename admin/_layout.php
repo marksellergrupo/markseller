@@ -7,9 +7,14 @@ function admin_header(string $title, ?array $user = null, string $active = ''): 
     header('Cache-Control: no-store');
     $nav = '';
     if ($user) {
-        $items = ['index.php' => 'Artigos', 'post.php' => 'Novo artigo', 'conta.php' => 'Conta'];
+        $items = ['index.php' => 'Artigos', 'post.php' => 'Novo artigo', 'mensagens.php' => 'Mensagens', 'conta.php' => 'Conta'];
+        try {
+            $unread = (int) db()->query('SELECT COUNT(*) FROM contact_messages WHERE read_at IS NULL')->fetchColumn();
+        } catch (Throwable $e) {
+            $unread = 0; // a tabela só é criada na primeira utilização
+        }
         foreach ($items as $href => $label) {
-            $nav .= '<a href="' . $href . '"' . ($active === $href ? ' class="on"' : '') . '>' . e($label) . '</a>';
+            $nav .= '<a href="' . $href . '"' . ($active === $href ? ' class="on"' : '') . '>' . e($label) . ($href === 'mensagens.php' && $unread ? '<b>' . $unread . '</b>' : '') . '</a>';
         }
     }
     ?>

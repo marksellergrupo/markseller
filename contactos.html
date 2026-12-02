@@ -39,12 +39,14 @@
 <div class="contact-list"><a href="tel:+244923859536"><span>Telefone</span>(+244) 923 859 536</a><a href="mailto:geral@marksellerangola.com"><span>Email</span>geral@marksellerangola.com</a></div>
 <h3 class="sub">Acompanhe a Mark Seller</h3><p class="lead dark">Veja os nossos projectos, acompanhe as novidades da agência e encontre ideias para a comunicação da sua marca.</p>
 <div class="btn-row left"><a class="btn ghost-dark" href="#">Instagram</a><a class="btn ghost-dark" href="#">Facebook</a><a class="btn ghost-dark" href="#">LinkedIn</a><a class="btn ghost-dark" href="#">YouTube</a></div></div>
-<form class="form reveal" action="mailto:geral@marksellerangola.com" method="post" enctype="text/plain">
-<label>Nome<input name="nome" type="text" autocomplete="name" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
-<label>O que pretende alcançar e em que fase está o projecto?<textarea name="mensagem" rows="5" required></textarea></label>
-<button class="btn primary" type="submit">Enviar o meu pedido<i aria-hidden="true">↗</i></button></form>
+<form class="form reveal" id="contact-form" action="contacto.php" method="post">
+<label class="hp" aria-hidden="true">Não preencher<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<label>Nome<input name="nome" type="text" autocomplete="name" maxlength="120" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="190" required></label>
+<label>Telefone<input name="telefone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>O que pretende alcançar e em que fase está o projecto?<textarea name="mensagem" rows="5" maxlength="5000" required></textarea></label>
+<button class="btn primary" type="submit">Enviar o meu pedido<i aria-hidden="true">↗</i></button>
+<p class="form-msg" role="status" aria-live="polite" hidden></p></form>
 </div></section>
 </main>
 <section class="cta-band"><div class="wrap center">

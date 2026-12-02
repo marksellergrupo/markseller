@@ -59,7 +59,7 @@ admin_header('Entrar');
 <section class="auth">
   <img class="auth-logo" src="../img/mark-seller.webp" alt="Mark Seller">
   <h1>Entrar no painel</h1>
-  <p class="muted">Gestão dos artigos do blog.</p>
+  <p class="muted">Gestão do blog e das mensagens do site.</p>
   <?php if ($error): ?><div class="notice err" role="alert"><?= e($error) ?></div><?php endif; ?>
   <form method="post" class="form" autocomplete="on">
     <?= csrf_field() ?>

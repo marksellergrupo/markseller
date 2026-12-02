@@ -1,0 +1,9 @@
+# Mark Seller — protecção dos ficheiros internos (Apache)
+Options -Indexes
+
+<IfModule mod_alias.c>
+  # Git, ficheiros originais, scripts de apoio e ficheiros ocultos nunca são públicos.
+  RedirectMatch 404 "/\.(git|gitignore|env)(/|$)"
+  RedirectMatch 404 "/(_originais|tools)(/|$)"
+  RedirectMatch 404 "/README\.md$"
+</IfModule>

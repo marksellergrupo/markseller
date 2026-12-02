@@ -206,3 +206,24 @@
     })
     .catch(() => {});
 })();
+
+/* ---------- contacto: envio sem sair da página ---------- */
+(() => {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const btn = form.querySelector('button[type=submit]'), out = form.querySelector('.form-msg');
+  const show = (text, ok) => { out.textContent = text; out.classList.toggle('err', !ok); out.hidden = false; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    btn.disabled = true; out.hidden = true;
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      show(j.message, j.ok);
+      if (j.ok) form.reset();
+    } catch (err) {
+      show('Não foi possível enviar a mensagem. Escreva-nos para geral@marksellerangola.com ou ligue (+244) 923 859 536.', false);
+    }
+    btn.disabled = false;
+  });
+})();

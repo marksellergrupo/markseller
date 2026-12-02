@@ -115,3 +115,11 @@ body.out .wrap{padding:24px;width:100%;max-width:480px}
 .auth .form{display:grid}.auth .btn{width:100%;margin-top:4px}
 .form label:last-of-type{margin-bottom:20px}
 .search input[type=search],.search select{width:auto}.search input[type=search]{flex:1;min-width:220px}
+
+/* mensagens de contacto */
+.msg{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;gap:12px}
+.msg.new{border-color:rgba(254,90,3,.55);box-shadow:inset 4px 0 0 var(--o2)}
+.msg-head strong{font:500 17px var(--head)}
+.msg-body{margin:0;overflow-wrap:anywhere}
+.msg .actions{justify-content:flex-start}
+.top nav a b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--o2);color:#fff;font-size:11px;line-height:20px;text-align:center}
